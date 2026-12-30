@@ -1,5 +1,5 @@
 {
-  "selected_model": "Seasonal Naive",
+  "selected_model": "SARIMA",
   "data_audit": [
     {
       "observations": 1096,
@@ -102,15 +102,48 @@
   },
   "selection": [
     {
+      "model": "SARIMA",
+      "MAE": 164.59164679451888,
+      "RMSE": 298.747428848316,
+      "WAPE_pct": 19.899504776704415,
+      "mean_fold_MASE_s7": 1.8424580209359764,
+      "mean_fit_seconds": 0.42548223419998976,
+      "mean_predict_seconds": 0.002189082000131748,
+      "worst_fold_WAPE_pct": 37.36093455420734,
+      "WAPE_improvement_vs_baseline_pct": 23.845493584398692
+    },
+    {
+      "model": "Prophet",
+      "MAE": 170.53845764526773,
+      "RMSE": 294.86933293768953,
+      "WAPE_pct": 20.61848774598214,
+      "mean_fold_MASE_s7": 1.8624738622449317,
+      "mean_fit_seconds": 0.12963905360002173,
+      "mean_predict_seconds": 0.011443668200081447,
+      "worst_fold_WAPE_pct": 48.964201606519936,
+      "WAPE_improvement_vs_baseline_pct": 21.093978219520526
+    },
+    {
       "model": "Seasonal Naive",
       "MAE": 216.12857142857143,
       "RMSE": 365.0681541066779,
       "WAPE_pct": 26.130436284500327,
       "mean_fold_MASE_s7": 2.348016346834546,
-      "mean_fit_seconds": 1.750799947330961e-06,
-      "mean_predict_seconds": 0.0005073293999885209,
+      "mean_fit_seconds": 2.04720008696313e-06,
+      "mean_predict_seconds": 0.00038931099998080755,
       "worst_fold_WAPE_pct": 72.95611494764981,
       "WAPE_improvement_vs_baseline_pct": 0.0
+    },
+    {
+      "model": "Theta",
+      "MAE": 230.95772489088185,
+      "RMSE": 392.56422055577144,
+      "WAPE_pct": 27.923314695432882,
+      "mean_fold_MASE_s7": 2.5049376222036592,
+      "mean_fit_seconds": 0.007974509399991803,
+      "mean_predict_seconds": 0.007050729200000205,
+      "worst_fold_WAPE_pct": 82.07208004702852,
+      "WAPE_improvement_vs_baseline_pct": -6.861264738989559
     },
     {
       "model": "LightGBM",
@@ -118,8 +151,8 @@
       "RMSE": 367.5374560995615,
       "WAPE_pct": 28.029760221355133,
       "mean_fold_MASE_s7": 2.5103954176625107,
-      "mean_fit_seconds": 0.2846589557999778,
-      "mean_predict_seconds": 0.2504196559999855,
+      "mean_fit_seconds": 0.16035182500008888,
+      "mean_predict_seconds": 0.15479991659994993,
       "worst_fold_WAPE_pct": 73.95259510127578,
       "WAPE_improvement_vs_baseline_pct": -7.26862696120163
     },
@@ -129,8 +162,8 @@
       "RMSE": 392.92717173960705,
       "WAPE_pct": 28.10666964252374,
       "mean_fold_MASE_s7": 2.522767079173163,
-      "mean_fit_seconds": 0.04204326819990456,
-      "mean_predict_seconds": 0.011170714599984422,
+      "mean_fit_seconds": 0.02304425780012025,
+      "mean_predict_seconds": 0.005586044999836304,
       "worst_fold_WAPE_pct": 81.36824164101216,
       "WAPE_improvement_vs_baseline_pct": -7.562955843931496
     }
@@ -138,7 +171,7 @@
   "final_test": [
     {
       "model": "Seasonal Naive",
-      "selected_before_test": true,
+      "selected_before_test": false,
       "MAE": 57.75,
       "RMSE": 68.42383669870777,
       "WAPE_pct": 9.210001708720169,
@@ -146,8 +179,8 @@
       "nominal_coverage_pct": 90.0,
       "coverage_pct": 96.42857142857143,
       "mean_interval_width": 344.0,
-      "fit_seconds": 1.621000137674855e-06,
-      "predict_seconds": 0.0007321390000925021,
+      "fit_seconds": 1.692999830993358e-06,
+      "predict_seconds": 0.0005975250001029053,
       "warning_count": 0
     },
     {
@@ -160,8 +193,50 @@
       "nominal_coverage_pct": 90.0,
       "coverage_pct": 92.85714285714286,
       "mean_interval_width": 387.1310269145614,
-      "fit_seconds": 0.03716934500016578,
-      "predict_seconds": 0.012450725999997303,
+      "fit_seconds": 0.025798005999604356,
+      "predict_seconds": 0.008982259000276827,
+      "warning_count": 0
+    },
+    {
+      "model": "Theta",
+      "selected_before_test": false,
+      "MAE": 51.76081542854786,
+      "RMSE": 60.30603640877489,
+      "WAPE_pct": 8.25484326479091,
+      "MASE_s7": 0.5815329285098985,
+      "nominal_coverage_pct": 90.0,
+      "coverage_pct": 92.85714285714286,
+      "mean_interval_width": 378.03266148325775,
+      "fit_seconds": 0.0062634979999529605,
+      "predict_seconds": 0.007723893999809661,
+      "warning_count": 0
+    },
+    {
+      "model": "SARIMA",
+      "selected_before_test": true,
+      "MAE": 34.714189563299726,
+      "RMSE": 42.43646579251553,
+      "WAPE_pct": 5.536238012031625,
+      "MASE_s7": 0.3900140318589219,
+      "nominal_coverage_pct": 90.0,
+      "coverage_pct": 96.42857142857143,
+      "mean_interval_width": 347.67126456197053,
+      "fit_seconds": 0.7056605019997733,
+      "predict_seconds": 0.002501411000139342,
+      "warning_count": 0
+    },
+    {
+      "model": "Prophet",
+      "selected_before_test": false,
+      "MAE": 27.70236763102763,
+      "RMSE": 39.08264825660218,
+      "WAPE_pct": 4.417988800300584,
+      "MASE_s7": 0.31123618980399964,
+      "nominal_coverage_pct": 90.0,
+      "coverage_pct": 100.0,
+      "mean_interval_width": 314.4111991507452,
+      "fit_seconds": 0.12399599700029285,
+      "predict_seconds": 0.019944862000102148,
       "warning_count": 0
     },
     {
@@ -174,8 +249,8 @@
       "nominal_coverage_pct": 90.0,
       "coverage_pct": 92.85714285714286,
       "mean_interval_width": 351.9325476423282,
-      "fit_seconds": 0.2477542239998911,
-      "predict_seconds": 0.2454846919999909,
+      "fit_seconds": 0.18202110599986554,
+      "predict_seconds": 0.14171643700001368,
       "warning_count": 0
     }
   ],
@@ -253,6 +328,114 @@
       "used_radius": 285.01854090479617
     },
     {
+      "model": "Theta",
+      "band": 0,
+      "horizon_days": "1-7",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 99.93166177369699,
+      "used_radius": 99.93166177369699
+    },
+    {
+      "model": "Theta",
+      "band": 1,
+      "horizon_days": "8-14",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 89.11198951464132,
+      "used_radius": 99.93166177369699
+    },
+    {
+      "model": "Theta",
+      "band": 2,
+      "horizon_days": "15-21",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 278.1009997095608,
+      "used_radius": 278.1009997095608
+    },
+    {
+      "model": "Theta",
+      "band": 3,
+      "horizon_days": "22-28",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 123.92874728416302,
+      "used_radius": 278.1009997095608
+    },
+    {
+      "model": "SARIMA",
+      "band": 0,
+      "horizon_days": "1-7",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 86.62784957880672,
+      "used_radius": 86.62784957880672
+    },
+    {
+      "model": "SARIMA",
+      "band": 1,
+      "horizon_days": "8-14",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 115.98652519216125,
+      "used_radius": 115.98652519216125
+    },
+    {
+      "model": "SARIMA",
+      "band": 2,
+      "horizon_days": "15-21",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 246.3640771764865,
+      "used_radius": 246.3640771764865
+    },
+    {
+      "model": "SARIMA",
+      "band": 3,
+      "horizon_days": "22-28",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 170.88935529688467,
+      "used_radius": 246.3640771764865
+    },
+    {
+      "model": "Prophet",
+      "band": 0,
+      "horizon_days": "1-7",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 98.11502265748254,
+      "used_radius": 98.11502265748254
+    },
+    {
+      "model": "Prophet",
+      "band": 1,
+      "horizon_days": "8-14",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 76.01947597550213,
+      "used_radius": 98.11502265748254
+    },
+    {
+      "model": "Prophet",
+      "band": 2,
+      "horizon_days": "15-21",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 216.2961764932627,
+      "used_radius": 216.2961764932627
+    },
+    {
+      "model": "Prophet",
+      "band": 3,
+      "horizon_days": "22-28",
+      "n_scores": 42,
+      "rank": 39,
+      "raw_radius": 101.47916827140398,
+      "used_radius": 216.2961764932627
+    },
+    {
       "model": "LightGBM",
       "band": 0,
       "horizon_days": "1-7",
@@ -288,6 +471,167 @@
       "raw_radius": 202.48052557469555,
       "used_radius": 248.90266214839482
     }
+  ],
+  "window_comparison": [
+    {
+      "window": "expanding",
+      "model": "Seasonal Naive",
+      "MAE": 216.12857142857143,
+      "RMSE": 365.0681541066779,
+      "WAPE_pct": 26.130436284500327,
+      "mean_fold_MASE_s7": 2.348016346834546
+    },
+    {
+      "window": "expanding",
+      "model": "Holt-Winters",
+      "MAE": 232.4742798518342,
+      "RMSE": 392.92717173960705,
+      "WAPE_pct": 28.10666964252374,
+      "mean_fold_MASE_s7": 2.522767079173163
+    },
+    {
+      "window": "expanding",
+      "model": "Theta",
+      "MAE": 230.95772489088185,
+      "RMSE": 392.56422055577144,
+      "WAPE_pct": 27.923314695432882,
+      "mean_fold_MASE_s7": 2.5049376222036592
+    },
+    {
+      "window": "expanding",
+      "model": "SARIMA",
+      "MAE": 164.59164679451888,
+      "RMSE": 298.747428848316,
+      "WAPE_pct": 19.899504776704415,
+      "mean_fold_MASE_s7": 1.8424580209359764
+    },
+    {
+      "window": "expanding",
+      "model": "Prophet",
+      "MAE": 170.53845764526773,
+      "RMSE": 294.86933293768953,
+      "WAPE_pct": 20.61848774598214,
+      "mean_fold_MASE_s7": 1.8624738622449317
+    },
+    {
+      "window": "expanding",
+      "model": "LightGBM",
+      "MAE": 231.8381510422885,
+      "RMSE": 367.5374560995615,
+      "WAPE_pct": 28.029760221355133,
+      "mean_fold_MASE_s7": 2.5103954176625107
+    },
+    {
+      "window": "rolling",
+      "model": "Seasonal Naive",
+      "MAE": 216.12857142857143,
+      "RMSE": 365.0681541066779,
+      "WAPE_pct": 26.130436284500327,
+      "mean_fold_MASE_s7": 2.260830821965503
+    },
+    {
+      "window": "rolling",
+      "model": "Holt-Winters",
+      "MAE": 235.17058776986784,
+      "RMSE": 394.21007450555487,
+      "WAPE_pct": 28.43265940773558,
+      "mean_fold_MASE_s7": 2.4592820472254573
+    },
+    {
+      "window": "rolling",
+      "model": "Theta",
+      "MAE": 230.6421964293943,
+      "RMSE": 392.02049758817225,
+      "WAPE_pct": 27.885166586164633,
+      "mean_fold_MASE_s7": 2.4073838690406975
+    },
+    {
+      "window": "rolling",
+      "model": "SARIMA",
+      "MAE": 179.6433580728863,
+      "RMSE": 307.93439189920855,
+      "WAPE_pct": 21.719290934232685,
+      "mean_fold_MASE_s7": 1.939326656717125
+    },
+    {
+      "window": "rolling",
+      "model": "Prophet",
+      "MAE": 181.9257232166248,
+      "RMSE": 312.09478698563987,
+      "WAPE_pct": 21.99523407572582,
+      "mean_fold_MASE_s7": 1.9120059357341155
+    },
+    {
+      "window": "rolling",
+      "model": "LightGBM",
+      "MAE": 263.6524115905099,
+      "RMSE": 390.4093193975905,
+      "WAPE_pct": 31.876176744163345,
+      "mean_fold_MASE_s7": 2.7580513549988854
+    }
+  ],
+  "interval_comparison": [
+    {
+      "method": "LightGBM conformal",
+      "model": "LightGBM",
+      "nominal_pct": 90.0,
+      "coverage_pct": 92.85714285714286,
+      "mean_width": 351.9325476423282,
+      "crossings_corrected": 0,
+      "pinball_lower": null,
+      "pinball_upper": null
+    },
+    {
+      "method": "SARIMA native",
+      "model": "SARIMA",
+      "nominal_pct": 90.0,
+      "coverage_pct": 100.0,
+      "mean_width": 564.3547617312539,
+      "crossings_corrected": 0,
+      "pinball_lower": null,
+      "pinball_upper": null
+    },
+    {
+      "method": "Prophet native",
+      "model": "Prophet",
+      "nominal_pct": 90.0,
+      "coverage_pct": 100.0,
+      "mean_width": 430.18946814048684,
+      "crossings_corrected": 0,
+      "pinball_lower": null,
+      "pinball_upper": null
+    },
+    {
+      "method": "Theta native",
+      "model": "Theta",
+      "nominal_pct": 90.0,
+      "coverage_pct": 100.0,
+      "mean_width": 895.6590791455154,
+      "crossings_corrected": 0,
+      "pinball_lower": null,
+      "pinball_upper": null
+    },
+    {
+      "method": "LightGBM quantile",
+      "model": "LightGBM",
+      "nominal_pct": 90.0,
+      "coverage_pct": 53.57142857142857,
+      "mean_width": 92.32811748676734,
+      "crossings_corrected": 0,
+      "pinball_lower": 4.308188244952182,
+      "pinball_upper": 13.508421214225018
+    }
+  ],
+  "sarima_order": [
+    1,
+    0,
+    1
+  ],
+  "sarima_seasonal_order": [
+    0,
+    1,
+    1,
+    7
   ],
   "future_start": "2026-01-01",
   "future_end": "2026-01-28",

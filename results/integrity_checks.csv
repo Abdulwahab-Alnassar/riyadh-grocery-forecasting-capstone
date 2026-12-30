@@ -8,3 +8,13 @@ Both scale-dependent and scale-free metrics reported,True
 Interval coverage and width reported for every model,True
 Future forecast begins after all observed dates,True
 Future forecast contains exactly 28 dates,True
+Six model families have complete final predictions,True
+Two window protocols use matched origins,True
+Rolling history fixed at 730 days,True
+SARIMA selected by training-only converged AIC,True
+Five interval mechanisms use identical holdout,True
+All interval bounds finite and ordered,True
+Quantile pinball losses finite and nonnegative,True
+Quantile recursion uses previous point forecast,True
+Model selection precedes calibration and final test,True
+Final uncertainty scores finite,True

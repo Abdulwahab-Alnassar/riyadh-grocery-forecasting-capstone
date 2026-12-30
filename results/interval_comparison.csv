@@ -1,0 +1,6 @@
+method,model,nominal_pct,coverage_pct,mean_width,crossings_corrected,pinball_lower,pinball_upper
+LightGBM conformal,LightGBM,90.0,92.85714285714286,351.9325476423282,0,,
+SARIMA native,SARIMA,90.0,100.0,564.3547617312539,0,,
+Prophet native,Prophet,90.0,100.0,430.18946814048684,0,,
+Theta native,Theta,90.0,100.0,895.6590791455154,0,,
+LightGBM quantile,LightGBM,90.0,53.57142857142857,92.32811748676734,0,4.308188244952182,13.508421214225018
