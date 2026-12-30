@@ -1,95 +1,93 @@
-# Riyadh Grocery Demand — A Backtested Forecasting Report
+# Riyadh Grocery Demand — Time Series Forecasting
+
+A reproducible forecasting study comparing seasonal-naive, Holt-Winters and LightGBM for daily grocery demand, using chronological backtesting, uncertainty calibration and an untouched final test.
+
+**Abdulwahab Mohammed Ali Alnassar** · SDAIA Academy · Time Series Forecasting for AI Systems
 
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Abdulwahab-Alnassar/riyadh-grocery-forecasting-capstone/blob/main/Riyadh_Grocery_Forecasting_Capstone.ipynb)
 
-**Author:** Abdulwahab Mohammed Ali Alnassar  
-**Training programme:** SDAIA Academy — Time Series Forecasting for AI Systems  
-**Cohort dates:** Not supplied; enter the actual start and end dates before submission.  
-**Project description:** A reproducible, single-notebook comparison of seasonal-naive,
-Holt-Winters, and LightGBM forecasts for daily grocery demand, with chronological
-model selection, rolling-origin calibration, and a separate final test.
+[Executed notebook](Riyadh_Grocery_Forecasting_Capstone.ipynb) · [Full HTML report](Forecasting_Report.html) · [Model results](results/final_test_metrics.csv) · [Verification](docs/VERIFICATION.md) · [الشرح بالعربي](docs/ARABIC_GUIDE.md)
 
-## Run in Google Colab
+![Final 28-day grocery-demand test forecasts with nominal 90% prediction intervals](results/08_final_test_intervals.png)
 
-1. Click **Open in Colab** above to open this repository's notebook.
-2. Select a **CPU** runtime and choose **Runtime → Run all**.
-3. The first code cell installs the required packages. The data snapshot is
-   embedded in the notebook: no Drive mount, API key, or additional upload is needed.
-4. The final cells create `capstone_results.zip`; set `DOWNLOAD_RESULTS = True`
-   in the optional download cell if you want Colab to download it.
-5. Alternatively, download the `.ipynb` and use **File → Upload notebook** in Colab.
+Final-test comparisons are reported for all three models. Model selection was completed before any final-test outcomes were used.
 
-## Dataset and scope
+## Project overview
 
-The project uses only **Riyadh / Grocery** from the course's
-[`data/retail_demand.csv`](https://github.com/MohammadYusif/time-series-forecasting-ai-systems/blob/0acb110628250c5efec9dd2b3d5c0b46401ebdee/data/retail_demand.csv).
-It contains 1,096 daily observations from 2023-01-01 to 2025-12-31.
-The course data are **synthetic**, including their trend, weekly/yearly patterns,
-and demand shocks. They do not describe an actual Riyadh retailer.
-This dense daily series provides enough history for both statistical and tree models.
+The project considers a simulated retailer planning demand 28 days ahead. It uses the Riyadh/Grocery subset of the course dataset: **1,096 daily observations** from January 2023 through December 2025, with weekly seasonality and demand shocks.
 
-Only observed demand and calendar information are used. No hidden generator
-variables, future observations, or assumed promotion schedules enter the forecasts.
-The final forecast is for the 28 days following the dataset's end, not a live
-forecast as of the date you open the notebook.
+The series is synthetic, not data from an actual Riyadh grocery store. Forecasts only use observed demand and calendar information; hidden generator variables and future observations are excluded.
 
-## Evaluation design
+## Key results
 
-- 28-day operational horizon; weekly seasonal period of 7.
-- Five expanding-window folds for model comparison, with 760 days in the first fit.
-- Six later, disjoint forecast windows for interval calibration.
-- The final 28 observations are reserved for an untouched final evaluation.
-- MAE, RMSE, WAPE, and fold-specific seasonal MASE are reported.
-- Nominal 90% intervals are evaluated using both coverage and mean width.
-- Model selection is locked before calibration and final evaluation.
-
-All seven capstone sections, their code, interpretation, and captured outputs are
-inside the **one** `.ipynb` file. The supporting documents are for the separate
-GitHub documentation requirement; they are not additional analysis notebooks.
-
-## Documentation
-
-- [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md)
-- [Rubric mapping](docs/RUBRIC_CHECKLIST.md)
-- [Arabic running and presentation guide](docs/ARABIC_GUIDE.md)
-- [Submission and GitHub steps](docs/SUBMISSION.md)
-- [Dataset provenance](data/PROVENANCE.md)
-
-## Programme and acknowledgements
-
-Built against the [course capstone brief](https://mohammadyusif.github.io/time-series-forecasting-ai-systems/capstone.html).
-Dataset and course materials: Mohammad Yusif's course repository, pinned to the
-commit cited above. The notebook's implementation and evaluation design are
-project-specific; the course's published benchmark scores are not reused.
-
-[SDAIA Academy on GitHub](https://github.com/SDAIAAcademy).
-The course labels its scoring weights and pass mark as a draft rubric. This project
-maps to the seven published sections; no grade or approval is asserted.
-
-## Reproducibility and Git
-
-The delivered notebook includes actual saved outputs. An actual local IPython execution
-report and package versions accompany the completed project. Outputs are reproducible
-up to numerical-library and runtime variation; timing is specific to the machine.
-
-Use meaningful commits for subsequent work. Never commit credentials, `.env`,
-temporary outputs, or private data. Keep subsequent changes in meaningful commits.
-The executed analysis and supporting files are published in this repository.
-
-
-## Actual saved results
-
-| Model | Selection WAPE | Final-test WAPE | Final coverage (nominal 90%) | Mean interval width |
+| Model | Selection WAPE | Final-test WAPE | Final coverage (90% nominal) | Mean interval width |
 |---|---:|---:|---:|---:|
-| Seasonal Naive | 26.13% | 9.21% | 96.43% | 344.00 units |
+| **Seasonal Naive (selected)** | **26.13%** | 9.21% | 96.43% | 344.00 units |
 | Holt-Winters | 28.11% | 8.66% | 92.86% | 387.13 units |
-| LightGBM | 28.03% | 6.91% | 92.86% | 351.93 units |
+| LightGBM | 28.03% | **6.91%** | 92.86% | 351.93 units |
 
-The prespecified selection procedure chose **Seasonal Naive**. LightGBM won the
-later December holdout, but the model was not reselected using the test. The
-notebook discusses this difference and the large errors around validation fold 3.
-These are synthetic-data results, not a production claim or a universal model ranking.
+The prespecified validation procedure selected **Seasonal Naive**. LightGBM scored best during the later final test, but the selection was not retrospectively changed. This distinction matters: the December holdout is an evaluation, not another tuning dataset.
 
-- Open `Forecasting_Report.html` for a standalone report without code.
-- See `results/` for CSV tables, JSON configuration, and PNG figures.
-- See [verification details](docs/VERIFICATION.md) for actual execution scope.
+[Selection metrics](results/selection_summary.csv) · [Final test metrics](results/final_test_metrics.csv) · [Results summary](results/results_summary.json)
+
+![Next 28-day forecast for the selected model after the end of the synthetic dataset](results/10_next_28_days.png)
+
+The forecast is for the 28 days following the end of the dataset, not a live forecast for today's date.
+
+## Evaluation pipeline
+
+```mermaid
+flowchart TD
+    D["Daily grocery demand"] --> A["STL, ADF, ACF/PACF"]
+    A --> S["Chronological model selection · 5 folds"]
+    S --> L["Lock model choice"]
+    L --> C["Interval calibration · 6 later windows"]
+    C --> T["Untouched final 28-day test"]
+    T --> F["Next 28-day forecast and report"]
+```
+
+- **Models:** seasonal-naive baseline (period 7), Holt-Winters exponential smoothing, and recursive LightGBM using causal lag/rolling/calendar features.
+- **Selection:** five expanding-window folds, with 760 days in the first fit.
+- **Uncertainty:** six disjoint later forecast windows used for rolling-origin interval calibration; nominal 90% intervals evaluated with both coverage and mean width.
+- **Metrics:** MAE, RMSE, WAPE and fold-specific seasonal MASE.
+- **Validation:** data integrity, causal feature invariance, and recursive lag-source checks were recorded; nine final export checks passed.
+
+[Evaluation chronology](results/01_chronology.png) · [Technical documentation](docs/TECHNICAL_DOCUMENTATION.md) · [Execution evidence](docs/VERIFICATION.md)
+
+## Repository structure
+
+| Path | Contents |
+|---|---|
+| [Riyadh_Grocery_Forecasting_Capstone.ipynb](Riyadh_Grocery_Forecasting_Capstone.ipynb) | All seven capstone sections and captured analysis outputs. |
+| [Forecasting_Report.html](Forecasting_Report.html) | Standalone HTML report; download and open in a browser. |
+| [data/](data/) | Input snapshot and dataset provenance. |
+| [results/](results/) | Forecasts, metrics, split definitions, audits, configuration and ten PNG figures. |
+| [docs/](docs/) | Technical documentation, rubric mapping, Arabic guide, execution and submission notes. |
+| [requirements-tested.txt](requirements-tested.txt) | Recorded package versions. |
+
+## Run the project
+
+### Run in Colab
+
+1. Open the [notebook in Colab](https://colab.research.google.com/github/Abdulwahab-Alnassar/riyadh-grocery-forecasting-capstone/blob/main/Riyadh_Grocery_Forecasting_Capstone.ipynb).
+2. Select a CPU runtime and choose **Runtime → Run all**. The first cell installs dependencies; the data snapshot is embedded, so no Drive mount or API key is needed.
+3. The final cells export `capstone_results.zip`. Set `DOWNLOAD_RESULTS = True` in the optional download cell if needed.
+
+### Inspect locally
+
+```bash
+git clone https://github.com/Abdulwahab-Alnassar/riyadh-grocery-forecasting-capstone.git
+cd riyadh-grocery-forecasting-capstone
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-tested.txt notebook
+jupyter notebook Riyadh_Grocery_Forecasting_Capstone.ipynb
+```
+
+> Recorded execution: 16 code cells, 46 output blocks, 10 PNG figures, and zero error outputs in a fresh local IPython process. Actual authenticated Colab execution was not verified. Numerical results may vary with package versions. [Verification details](docs/VERIFICATION.md)
+
+## Data provenance and attribution
+
+Completed for [SDAIA Academy](https://github.com/SDAIAAcademy) using Mohammad Yusif's [Time Series Forecasting for AI Systems capstone brief](https://mohammadyusif.github.io/time-series-forecasting-ai-systems/capstone.html) and [pinned synthetic course dataset](https://github.com/MohammadYusif/time-series-forecasting-ai-systems/blob/0acb110628250c5efec9dd2b3d5c0b46401ebdee/data/retail_demand.csv). The implementation and evaluation design are project-specific; these findings are not production claims.
+
+[Dataset provenance](data/PROVENANCE.md) · [Rubric mapping](docs/RUBRIC_CHECKLIST.md)
